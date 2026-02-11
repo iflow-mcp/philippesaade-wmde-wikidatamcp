@@ -18,7 +18,7 @@ async def docs(request):
     return templates.TemplateResponse(
         "docs.html",
         {
-            "request": request,
+            "request": tool_names,
             "tools": tool_names,
             "prompt": prompt,
         },
@@ -29,4 +29,8 @@ app = mcp.http_app()
 
 if __name__ == "__main__":
     # Run: python server_fastapi.py
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "--stdio":
+        mcp.run()
+    else:
+        uvicorn.run(app, host="0.0.0.0", port=8000)
